@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("aws-foundations-color-scheme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+  </script>
+  <title>AWS Certified Cloud Practitioner (CLF-C02) — Interactive Study Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand">
+        <svg class="brand__mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="currentColor" opacity="0.12" />
+          <path
+            d="M10 21c0-3.8 3.1-6.9 6.9-6.9.7-2.4 2.9-4.1 5.6-4.1 3.2 0 5.9 2.6 5.9 5.9v.3c2.1.5 3.6 2.4 3.6 4.6 0 2.6-2.1 4.7-4.7 4.7H14.5C12 25.5 10 23.5 10 21Z"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M12 29.5c5.2 2.4 10.8 2.4 16 0" fill="none" stroke="var(--accent-strong)" stroke-width="2.4"
+            stroke-linecap="round" />
+          <path d="M26 27.5l2.5 1.8-1.4 2.7" fill="none" stroke="var(--accent-strong)" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <p class="brand__eyebrow">CLF-C02 Curriculum Hub</p>
+          <p class="brand__title">AWS Cloud Practitioner Study Portal</p>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <ul class="header-nav__list">
+          <li><a href="#lessons">Lessons</a></li>
+          <li><a href="#exam-overview">Exam Summary</a></li>
+          <li><a href="#exam-domains">4 Domains</a></li>
+          <li><a href="#official-resources">Official Links</a></li>
+          <li><a href="lesson_1/index.html" class="header-nav__cta">Open Lesson 1</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+          <span class="theme-toggle__dark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path fill="currentColor"
+                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+            </svg>
+          </span>
+          <span class="theme-toggle__light" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path fill="currentColor"
+                d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M4.22 4.22l2.12 2.12m11.32 11.32l2.12 2.12M2 12h3m14 0h3M4.22 19.78l2.12-2.12m11.32-11.32l2.12-2.12"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text-dark">Dark</span>
+          <span class="theme-toggle__text-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="home-shell">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <div class="hero__meta">
+          <span class="badge badge--accent">Exam Code: CLF-C02</span>
+          <span class="badge">Foundational Certification</span>
+          <span class="badge" id="published-count-badge">1 Published Lesson</span>
+        </div>
+        <h1 id="hero-title">AWS Certified Cloud Practitioner Study Hub</h1>
+        <p class="hero__lead">
+          Your modular, lesson-by-lesson interactive workspace for mastering the <strong>AWS Certified Cloud
+            Practitioner (CLF-C02)</strong> exam. Each lesson lives in its own folder
+          with visual architecture diagrams, hands-on simulators, and exam-style practice
+          quizzes.
+        </p>
+        <div class="hero__actions">
+          <a href="lesson_1/index.html" class="btn btn--primary">Start Lesson 01: AWS Foundations</a>
+          <a href="#exam-overview" class="btn btn--secondary">View CLF-C02 Exam Blueprint</a>
+          <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" class="btn btn--ghost"
+            target="_blank" rel="noopener noreferrer">Official AWS Exam Page ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-stats" role="list" aria-label="Official CLF-C02 Exam Key Numbers">
+        <div class="stat-card" role="listitem">
+          <span class="stat-card__value">65 Qs</span>
+          <span class="stat-card__label">50 Scored + 15 Unscored</span>
+        </div>
+        <div class="stat-card" role="listitem">
+          <span class="stat-card__value">90 min</span>
+          <span class="stat-card__label">Pearson VUE or Online</span>
+        </div>
+        <div class="stat-card" role="listitem">
+          <span class="stat-card__value">700 / 1000</span>
+          <span class="stat-card__label">Minimum Passing Score</span>
+        </div>
+        <div class="stat-card" role="listitem">
+          <span class="stat-card__value">$100 USD</span>
+          <span class="stat-card__label">3-Year Cert Validity</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSONS SECTION -->
+    <section id="lessons" class="panel-section" aria-labelledby="lessons-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Modular Curriculum</span>
+          <h2 id="lessons-heading">Interactive Lessons</h2>
+        </div>
+        <p class="section-head__sub" id="lessons-summary-text">Showing 1 active lesson. More to come soon!
+      </div>
+
+      <div class="lesson-toolbar">
+        <search class="lesson-search">
+          <label for="lesson-search-input" class="visually-hidden">Search lessons by title or topic</label>
+          <input type="search" id="lesson-search-input" placeholder="Search lessons, services, or topics…"
+            autocomplete="off">
+        </search>
+
+        <div class="filter-bar" role="group" aria-label="Filter lessons by CLF-C02 domain">
+          <button type="button" class="filter-chip is-selected" data-domain-filter="all" aria-pressed="true">All
+            Domains</button>
+          <button type="button" class="filter-chip" data-domain-filter="d1" aria-pressed="false">D1: Cloud
+            Concepts</button>
+          <button type="button" class="filter-chip" data-domain-filter="d2" aria-pressed="false">D2: Security</button>
+          <button type="button" class="filter-chip" data-domain-filter="d3" aria-pressed="false">D3: Technology</button>
+          <button type="button" class="filter-chip" data-domain-filter="d4" aria-pressed="false">D4: Billing &amp;
+            Support</button>
+        </div>
+      </div>
+
+      <div class="lessons-grid" id="lessons-grid" aria-live="polite"></div>
+
+      <!-- Authoring Guide for Gradually Adding New Lessons -->
+      <!-- <details class="author-guide">
+        <summary>How to add Lesson 2, Lesson 3, … to this Home Page</summary>
+        <div class="author-guide__body">
+          <p>This portal reads its lesson list from <a href="lessons.js"><code>lessons.js</code></a>. Whenever you create a new lesson folder (for example <code>lesson_2/index.html</code>):</p>
+          <ol>
+            <li>Create a folder inside <code>AWS/</code> (e.g., <code>lesson_2/</code>) containing your lesson's <code>index.html</code>, CSS, and JS.</li>
+            <li>Open <code>lessons.js</code>, uncomment the Lesson 2 template object (or add a new object to <code>window.AWS_LESSONS</code>), and set <code>href: "lesson_2/index.html"</code> and <code>status: "published"</code>.</li>
+            <li>Refresh this page — the new lesson card, domain tags, and count appear automatically.</li>
+          </ol>
+        </div>
+      </details> -->
+    </section>
+
+    <!-- EXAM OVERVIEW & SUMMARY -->
+    <section id="exam-overview" class="panel-section" aria-labelledby="exam-overview-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Official Certification Blueprint</span>
+          <h2 id="exam-overview-heading">AWS Certified Cloud Practitioner (CLF-C02) Summary</h2>
+        </div>
+        <a href="https://d1.awsstatic.com/whitepapers/certification/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf"
+          class="btn btn--small" target="_blank" rel="noopener noreferrer">Official Exam Guide (PDF) ↗</a>
+      </div>
+
+      <p>
+        The <strong>AWS Certified Cloud Practitioner (CLF-C02)</strong> validates foundational, high-level understanding
+        of the AWS Cloud, core services, security, architecture, and pricing—typically recommended for candidates with
+        up to <strong>6 months of exposure</strong> to AWS Cloud concepts across technical, managerial, sales, or
+        finance roles.
+      </p>
+
+      <div class="exam-facts-grid">
+        <article class="fact-card">
+          <h3>Exam Format &amp; Length</h3>
+          <dl class="fact-list">
+            <div>
+              <dt>Exam Code</dt>
+              <dd>CLF-C02 (Foundational)</dd>
+            </div>
+            <div>
+              <dt>Questions</dt>
+              <dd>65 total (50 scored + 15 unscored pretest)</dd>
+            </div>
+            <div>
+              <dt>Question Types</dt>
+              <dd>Multiple Choice (1 of 4) &amp; Multiple Response (2+ of 5+)</dd>
+            </div>
+            <div>
+              <dt>Duration</dt>
+              <dd>90 minutes</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="fact-card">
+          <h3>Scoring &amp; Logistics</h3>
+          <dl class="fact-list">
+            <div>
+              <dt>Scoring Scale</dt>
+              <dd>100 – 1,000 (Compensatory model)</dd>
+            </div>
+            <div>
+              <dt>Passing Score</dt>
+              <dd><strong>700</strong> overall (no per-domain minimum)</dd>
+            </div>
+            <div>
+              <dt>Exam Fee</dt>
+              <dd>$100 USD (plus applicable local tax)</dd>
+            </div>
+            <div>
+              <dt>Delivery &amp; Validity</dt>
+              <dd>Pearson VUE center or online proctored • Valid 3 years</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+
+      <!-- Interactive Domain Weighting Figure -->
+      <figure class="figure-card" id="exam-domains">
+        <figcaption class="figure-card__caption">
+          <strong>Figure 1: Official CLF-C02 Exam Domain Weightings</strong> — Click any domain segment or card below to
+          inspect the official topics, AWS services in scope, and lesson coverage.
+        </figcaption>
+
+        <div class="domain-chart-wrap">
+          <svg class="domain-bar-svg" viewBox="0 0 800 92" role="img"
+            aria-labelledby="domain-svg-title domain-svg-desc">
+            <title id="domain-svg-title">CLF-C02 Exam Domain Weight Distribution</title>
+            <desc id="domain-svg-desc">Stacked horizontal bar chart showing Domain 1 Cloud Concepts 24%, Domain 2
+              Security and Compliance 30%, Domain 3 Cloud Technology and Services 34%, and Domain 4 Billing, Pricing,
+              and Support 12%.</desc>
+            <g id="domain-svg-segments"></g>
+          </svg>
+        </div>
+
+        <div class="domain-cards-grid" id="domain-cards-grid"></div>
+      </figure>
+    </section>
+
+    <!-- OFFICIAL RESOURCES -->
+    <section id="official-resources" class="panel-section" aria-labelledby="official-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Verified AWS Links</span>
+          <h2 id="official-heading">Official AWS Exam &amp; Infrastructure References</h2>
+        </div>
+      </div>
+
+      <div class="resources-grid">
+        <a class="resource-card" href="https://aws.amazon.com/certification/certified-cloud-practitioner/"
+          target="_blank" rel="noopener noreferrer">
+          <span class="resource-card__tag">Official Page ↗</span>
+          <h3>AWS Certified Cloud Practitioner (CLF-C02)</h3>
+          <p>Official certification landing page with exam registration, scheduling via Pearson VUE, prep resources, and
+            policy updates.</p>
+        </a>
+
+        <a class="resource-card"
+          href="https://d1.awsstatic.com/whitepapers/certification/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf"
+          target="_blank" rel="noopener noreferrer">
+          <span class="resource-card__tag">Official PDF ↗</span>
+          <h3>CLF-C02 Official Exam Guide</h3>
+          <p>Complete breakdown of task statements across all 4 domains, scoring rules, and the full appendix of
+            in-scope AWS services.</p>
+        </a>
+
+        <a class="resource-card" href="https://aws.amazon.com/about-aws/global-infrastructure/" target="_blank"
+          rel="noopener noreferrer">
+          <span class="resource-card__tag">Live Map ↗</span>
+          <h3>AWS Global Infrastructure</h3>
+          <p>Live footprint of AWS Regions, Availability Zones, and Points of Presence (currently 38 Regions, 120 AZs,
+            and 700+ PoPs).</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p><strong>AWS Cloud Practitioner Study Portal</strong> — Modular Home Page for Your Lesson Folders.</p>
+      <p class="site-footer__sub">Edit <code>lessons.js</code> to register new lessons as you create
+        <code>lesson_2/</code>, <code>lesson_3/</code>, and beyond.</p>
+    </div>
+  </footer> -->
+
+  <script src="lessons.js"></script>
+  <script src="home.js"></script>
+</body>
+
+</html>
