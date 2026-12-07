@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("aws-foundations-color-scheme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+  </script>
+  <title>Cloud Basics, Global Infrastructure &amp; Security</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand">
+        <svg class="brand__mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="currentColor" opacity="0.14" />
+          <path
+            d="M10 21c0-3.8 3.1-6.9 6.9-6.9.7-2.4 2.9-4.1 5.6-4.1 3.2 0 5.9 2.6 5.9 5.9v.3c2.1.5 3.6 2.4 3.6 4.6 0 2.6-2.1 4.7-4.7 4.7H14.5C12 25.5 10 23.5 10 21Z"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M12 29.5c5.2 2.4 10.8 2.4 16 0" fill="none" stroke="var(--accent-strong)" stroke-width="2.4"
+            stroke-linecap="round" />
+          <path d="M26 27.5l2.5 1.8-1.4 2.7" fill="none" stroke="var(--accent-strong)" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <p class="brand__eyebrow">Interactive Study Guide &amp; CLF-C02 Prep</p>
+          <p class="brand__title">Mastering AWS Foundations</p>
+        </div>
+      </div>
+
+      <!-- <nav class="header-nav" aria-label="Primary sections">
+        <ul class="header-nav__list">
+          <li><a href="#intro">Intro</a></li>
+          <li><a href="#cloud-computing">Cloud Models</a></li>
+          <li><a href="#six-advantages">6 Advantages</a></li>
+          <li><a href="#global-infrastructure">Global Infra</a></li>
+          <li><a href="#resilience">Resilience</a></li>
+          <li><a href="#shared-responsibility">Security</a></li>
+          <li><a href="#exam-quiz" class="header-nav__cta">Practice Exam</a></li>
+        </ul>
+      </nav> -->
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+          <span class="theme-toggle__dark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path fill="currentColor"
+                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+            </svg>
+          </span>
+          <span class="theme-toggle__light" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path fill="currentColor"
+                d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M4.22 4.22l2.12 2.12m11.32 11.32l2.12 2.12M2 12h3m14 0h3M4.22 19.78l2.12-2.12m11.32-11.32l2.12-2.12"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text-dark">Dark</span>
+          <span class="theme-toggle__text-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="toc-rail" aria-label="Module progress">
+      <div class="toc-rail__card">
+        <div class="toc-rail__header">
+          <span class="toc-rail__label">Lesson Roadmap</span>
+          <span class="toc-rail__count" id="module-progress-count">0 / 7 reviewed</span>
+        </div>
+        <progress id="module-progress-meter" class="toc-rail__meter" value="0" max="7"
+          aria-label="Lesson modules reviewed">0 of 7</progress>
+        <nav aria-label="Modules">
+          <ol class="toc-list">
+            <li><a href="#intro" data-section="intro"><span class="toc-num">01</span> Introduction</a></li>
+            <li><a href="#cloud-computing" data-section="cloud-computing"><span class="toc-num">02</span> Cloud
+                Computing</a></li>
+            <li><a href="#six-advantages" data-section="six-advantages"><span class="toc-num">03</span> Six
+                Advantages</a></li>
+            <li><a href="#global-infrastructure" data-section="global-infrastructure"><span class="toc-num">04</span>
+                Global Infrastructure</a></li>
+            <li><a href="#resilience" data-section="resilience"><span class="toc-num">05</span> HA &amp; Fault
+                Tolerance</a></li>
+            <li><a href="#shared-responsibility" data-section="shared-responsibility"><span class="toc-num">06</span>
+                Shared Responsibility</a></li>
+            <li><a href="#summary" data-section="summary"><span class="toc-num">07</span> Key Takeaways</a></li>
+            <li><a href="#exam-quiz" data-section="exam-quiz" class="toc-exam-link"><span class="toc-num">★</span>
+                CLF-C02 Quiz</a></li>
+          </ol>
+        </nav>
+      </div>
+    </aside>
+
+    <main id="main-content" tabindex="-1" class="content-column">
+      <!-- HERO SECTION -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__meta">
+          <span class="badge badge--accent">AWS Cloud Practitioner Foundations</span>
+          <span class="badge">Based on 13 NotebookLM Sources</span>
+          <span class="badge">Interactive Diagrams + Exam Prep</span>
+        </div>
+        <h1 id="hero-title">Lesson 1: Cloud Basics and AWS</h1>
+        <p class="hero__lead">
+          From an online bookstore's internal scaling challenge in 2003 to powering global cloud workloads today—explore
+          cloud deployment models, CapEx-to-OpEx economics, physical AWS architecture, resilient Multi-AZ systems, and
+          the Shared Responsibility Model through interactive visual labs and an AWS Cloud Practitioner–style exam.
+        </p>
+        <div class="hero__actions">
+          <a href="#cloud-computing" class="btn btn--primary">Start Interactive Lesson</a>
+          <a href="#exam-quiz" class="btn btn--secondary">Jump to CLF-C02 Practice Quiz (12 Questions)</a>
+        </div>
+
+        <div class="hero-stats" role="list" aria-label="Course highlights">
+          <div class="stat-card" role="listitem">
+            <span class="stat-card__value">3</span>
+            <span class="stat-card__label">Deployment Models</span>
+          </div>
+          <div class="stat-card" role="listitem">
+            <span class="stat-card__value">6</span>
+            <span class="stat-card__label">Strategic Cloud Advantages</span>
+          </div>
+          <div class="stat-card" role="listitem">
+            <span class="stat-card__value">3+ AZs</span>
+            <span class="stat-card__label">Per AWS Region (&lt;100 km)</span>
+          </div>
+          <div class="stat-card" role="listitem">
+            <span class="stat-card__value">12 Qs</span>
+            <span class="stat-card__label">CLF-C02 Style Exam</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: INTRODUCTION -->
+      <section id="intro" class="module" data-module="1" aria-labelledby="intro-heading">
+        <div class="module__header">
+          <span class="module__tag">Module 01</span>
+          <h2 id="intro-heading">Introduction &amp; The Origin of AWS</h2>
+          <button type="button" class="mark-complete-btn" data-mark-module="1" aria-pressed="false">Mark
+            Reviewed</button>
+        </div>
+
+        <p>
+          Did you know that Amazon's cloud empire was born because an online bookstore needed a better way to scale its
+          internal IT operations? In <strong>2003</strong>, Amazon realized that the standardized internal tools built
+          to handle massive retail web traffic could revolutionize how every organization on Earth manages technology.
+          Today, AWS powers a massive portion of the global internet, enabling anyone from solo developers to global
+          enterprises to rent supercomputing infrastructure on demand.
+        </p>
+
+        <figure class="figure-card">
+          <figcaption class="figure-card__caption">
+            <strong>Figure 1: Evolution of AWS</strong> — Click any milestone on the timeline to inspect how Amazon's
+            internal retail tooling evolved into public cloud infrastructure.
+          </figcaption>
+          <div class="timeline-interactive">
+            <div class="timeline-track" role="tablist" aria-label="AWS Evolution Milestones">
+              <button type="button" role="tab" class="timeline-node" aria-selected="true" id="tab-2003"
+                data-milestone="2003">
+                <span class="timeline-node__year">2003</span>
+                <span class="timeline-node__name">Internal Tooling</span>
+              </button>
+              <button type="button" role="tab" class="timeline-node" aria-selected="false" id="tab-2004"
+                data-milestone="2004">
+                <span class="timeline-node__year">2004</span>
+                <span class="timeline-node__name">Amazon SQS</span>
+              </button>
+              <button type="button" role="tab" class="timeline-node" aria-selected="false" id="tab-2006"
+                data-milestone="2006">
+                <span class="timeline-node__year">2006</span>
+                <span class="timeline-node__name">S3 &amp; EC2</span>
+              </button>
+              <button type="button" role="tab" class="timeline-node" aria-selected="false" id="tab-today"
+                data-milestone="today">
+                <span class="timeline-node__year">Today</span>
+                <span class="timeline-node__name">Global Cloud</span>
+              </button>
+            </div>
+            <div class="timeline-detail" role="tabpanel" aria-labelledby="tab-2003" id="timeline-detail-box"
+              tabindex="0">
+              <div class="timeline-detail__badge" id="timeline-badge">2003 Milestone</div>
+              <h3 id="timeline-title">Internal Infrastructure Standardization</h3>
+              <p id="timeline-desc">Amazon recognized that the standardized internal compute, storage, and messaging
+                platforms built to survive massive retail traffic peaks could be offered externally to every
+                organization worldwide.</p>
+            </div>
+          </div>
+        </figure>
+
+        <div class="objectives-card">
+          <h3>Learning Objectives</h3>
+          <p class="objectives-card__hint">Check off objectives as you master them during this lesson:</p>
+          <ul class="objectives-list">
+            <li>
+              <label class="check-item" for="obj-1">
+                <input type="checkbox" id="obj-1">
+                <span>Define cloud computing and differentiate between <strong>cloud-based</strong>,
+                  <strong>on-premises</strong>, and <strong>hybrid</strong> deployment models.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item" for="obj-2">
+                <input type="checkbox" id="obj-2">
+                <span>Analyze the <strong>six primary financial and operational advantages</strong> of adopting the AWS
+                  Cloud.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item" for="obj-3">
+                <input type="checkbox" id="obj-3">
+                <span>Explain the physical architecture of the <strong>AWS Global Infrastructure</strong>, including
+                  Regions, Availability Zones, Data Centers, and Edge Locations.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item" for="obj-4">
+                <input type="checkbox" id="obj-4">
+                <span>Contrast <strong>high availability</strong> with <strong>fault tolerance</strong> using real-world
+                  system design scenarios.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item" for="obj-5">
+                <input type="checkbox" id="obj-5">
+                <span>Apply the <strong>AWS Shared Responsibility Model</strong> to delineate security boundaries
+                  between AWS and the customer.</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 2: DEMYSTIFYING CLOUD COMPUTING -->
+      <section id="cloud-computing" class="module" data-module="2" aria-labelledby="cloud-heading">
+        <div class="module__header">
+          <span class="module__tag">Module 02</span>
+          <h2 id="cloud-heading">Demystifying Cloud Computing</h2>
+          <button type="button" class="mark-complete-btn" data-mark-module="2" aria-pressed="false">Mark
+            Reviewed</button>
+        </div>
+
+        <p>
+          Before cloud computing existed, running software meant owning physical hardware: estimating capacity months
+          ahead, buying server racks upfront, building data centers, installing industrial cooling, and hiring
+          specialized hardware engineers. If traffic surged unexpectedly, servers crashed before new hardware could
+          arrive; if a product failed, businesses were stuck with millions of dollars in idle, depreciating servers.
+        </p>
+
+        <blockquote class="callout-quote">
+          <p><strong>Core Definition:</strong> Cloud computing is the <strong>on-demand delivery of IT resources over
+              the internet with pay-as-you-go pricing</strong>.</p>
+        </blockquote>
+
+        <!-- Interactive 4 Pillars -->
+        <h3>The Four Foundational Mechanisms</h3>
+        <p>Select each pillar below to inspect how it replaces traditional hardware provisioning:</p>
+
+        <div class="pill-tabs" role="tablist" aria-label="Four foundational mechanisms of cloud computing">
+          <button type="button" role="tab" class="pill-tab" id="pillar-tab-1" aria-selected="true"
+            data-pillar="ondemand">1. On-Demand Delivery</button>
+          <button type="button" role="tab" class="pill-tab" id="pillar-tab-2" aria-selected="false"
+            data-pillar="resources">2. IT Resources</button>
+          <button type="button" role="tab" class="pill-tab" id="pillar-tab-3" aria-selected="false"
+            data-pillar="internet">3. Over the Internet</button>
+          <button type="button" role="tab" class="pill-tab" id="pillar-tab-4" aria-selected="false"
+            data-pillar="paygo">4. Pay-As-You-Go</button>
+        </div>
+
+        <div class="pillar-panels">
+          <div class="pillar-panel" role="tabpanel" id="pillar-panel-ondemand" aria-labelledby="pillar-tab-1"
+            tabindex="0">
+            <div class="pillar-panel__inner">
+              <div class="pillar-panel__icon" aria-hidden="true">⚡</div>
+              <div>
+                <h4>On-Demand Delivery</h4>
+                <p>Provision IT resources—such as virtual servers, database instances, or raw storage—within
+                  <strong>seconds</strong> using a few clicks or automated scripts, exactly when you need them instead
+                  of waiting months for hardware procurement.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="pillar-panel" role="tabpanel" id="pillar-panel-resources" aria-labelledby="pillar-tab-2"
+            hidden="until-found">
+            <div class="pillar-panel__inner">
+              <div class="pillar-panel__icon" aria-hidden="true">🖥️</div>
+              <div>
+                <h4>IT Resources</h4>
+                <p>Instead of buying physical assets, gain instant access to <strong>compute power, storage, networking
+                    components, databases</strong>, and advanced software capabilities such as <strong>artificial
+                    intelligence and machine learning</strong>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="pillar-panel" role="tabpanel" id="pillar-panel-internet" aria-labelledby="pillar-tab-3"
+            hidden="until-found">
+            <div class="pillar-panel__inner">
+              <div class="pillar-panel__icon" aria-hidden="true">🌐</div>
+              <div>
+                <h4>Over the Internet</h4>
+                <p>Access and manage cloud infrastructure remotely via <strong>web browsers (AWS Management Console),
+                    Command Line Interfaces (CLI), Software Development Kits (SDKs), or RESTful APIs</strong> without
+                  ever needing physical access to servers.</p>
+              </div>
+            </div>
+          </div>
+          <div class="pillar-panel" role="tabpanel" id="pillar-panel-paygo" aria-labelledby="pillar-tab-4"
+            hidden="until-found">
+            <div class="pillar-panel__inner">
+              <div class="pillar-panel__icon" aria-hidden="true">💳</div>
+              <div>
+                <h4>Pay-As-You-Go Pricing</h4>
+                <p>Pay only for the exact resources you consume. There are <strong>no long-term contracts or complex
+                    upfront commitments</strong>—when you terminate a server or delete a file, billing stops
+                  immediately.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Deployment Models Diagram -->
+        <h3>Three Primary Cloud Deployment Models</h3>
+        <p>Click a deployment model to visualize where workloads run, how they connect, and when organizations choose
+          each model.</p>
+
+        <figure class="figure-card">
+          <div class="diagram-controls" role="tablist" aria-label="Cloud deployment models">
+            <button type="button" role="tab" class="seg-btn" id="deploy-tab-cloud" aria-selected="true"
+              data-deploy="cloud">Cloud-Based Deployment</button>
+            <button type="button" role="tab" class="seg-btn" id="deploy-tab-onprem" aria-selected="false"
+              data-deploy="onprem">On-Premises (Private Cloud)</button>
+            <button type="button" role="tab" class="seg-btn" id="deploy-tab-hybrid" aria-selected="false"
+              data-deploy="hybrid">Hybrid Deployment</button>
+          </div>
+
+          <div class="diagram-stage">
+            <svg id="deployment-svg" viewBox="0 0 760 326" role="img"
+              aria-labelledby="deploy-svg-title deploy-svg-desc">
+              <title id="deploy-svg-title">Cloud Deployment Models Architecture Diagram</title>
+              <desc id="deploy-svg-desc">Interactive diagram showing workload placement across AWS Cloud and On-Premises
+                data centers.</desc>
+
+              <!-- Background Zones -->
+              <rect x="20" y="20" width="200" height="260" rx="14" class="svg-box svg-box--neutral" />
+              <text x="120" y="48" text-anchor="middle" class="svg-label-title">Users &amp; Management</text>
+              <text x="120" y="68" text-anchor="middle" class="svg-label-sub">Console • CLI • SDK • API</text>
+
+              <!-- User Device Icons -->
+              <rect x="46" y="95" width="148" height="54" rx="8" class="svg-node" />
+              <text x="120" y="120" text-anchor="middle" class="svg-node-text">Global End Users</text>
+              <text x="120" y="137" text-anchor="middle" class="svg-node-sub">Web / Mobile Traffic</text>
+
+              <rect x="46" y="175" width="148" height="54" rx="8" class="svg-node" />
+              <text x="120" y="200" text-anchor="middle" class="svg-node-text">DevOps / Admins</text>
+              <text x="120" y="217" text-anchor="middle" class="svg-node-sub">Automated Provisioning</text>
+
+              <!-- AWS Cloud Zone -->
+              <g id="svg-zone-aws" class="svg-zone is-active">
+                <rect x="260" y="20" width="230" height="260" rx="14" class="svg-box svg-box--aws" />
+                <text x="375" y="48" text-anchor="middle" class="svg-label-title">AWS Public Cloud</text>
+                <text x="375" y="68" text-anchor="middle" class="svg-label-sub">Elastic • Pay-As-You-Go</text>
+
+                <rect x="285" y="88" width="180" height="46" rx="8" class="svg-chip svg-chip--aws" />
+                <text x="375" y="110" text-anchor="middle" class="svg-node-text">Compute &amp; Web Tier</text>
+                <text x="375" y="125" text-anchor="middle" class="svg-node-sub">EC2 • Elastic Scaling</text>
+
+                <rect x="285" y="148" width="180" height="46" rx="8" class="svg-chip svg-chip--aws" />
+                <text x="375" y="170" text-anchor="middle" class="svg-node-text">Storage &amp; Messaging</text>
+                <text x="375" y="185" text-anchor="middle" class="svg-node-sub">S3 • SQS • Databases</text>
+
+                <rect x="285" y="208" width="180" height="46" rx="8" class="svg-chip svg-chip--aws" />
+                <text x="375" y="230" text-anchor="middle" class="svg-node-text">AI / ML &amp; Analytics</text>
+                <text x="375" y="245" text-anchor="middle" class="svg-node-sub">Cloud-Native Services</text>
+              </g>
+
+              <!-- On-Premises Zone -->
+              <g id="svg-zone-onprem" class="svg-zone is-dimmed">
+                <rect x="520" y="20" width="220" height="260" rx="14" class="svg-box svg-box--onprem" />
+                <text x="630" y="48" text-anchor="middle" class="svg-label-title">On-Premises Data Center</text>
+                <text x="630" y="68" text-anchor="middle" class="svg-label-sub">Private Cloud / Local Hardware</text>
+
+                <rect x="545" y="88" width="170" height="46" rx="8" class="svg-chip svg-chip--onprem" />
+                <text x="630" y="110" text-anchor="middle" class="svg-node-text">Legacy / Regulated Apps</text>
+                <text x="630" y="125" text-anchor="middle" class="svg-node-sub">Strict Local Governance</text>
+
+                <rect x="545" y="148" width="170" height="46" rx="8" class="svg-chip svg-chip--onprem" />
+                <text x="630" y="170" text-anchor="middle" class="svg-node-text">Virtualization Layer</text>
+                <text x="630" y="185" text-anchor="middle" class="svg-node-sub">Owned Server Racks</text>
+
+                <rect x="545" y="208" width="170" height="46" rx="8" class="svg-chip svg-chip--onprem" />
+                <text x="630" y="230" text-anchor="middle" class="svg-node-text">Cooling, Power &amp; CapEx</text>
+                <text x="630" y="245" text-anchor="middle" class="svg-node-sub">Manual Maintenance</text>
+              </g>
+
+              <!-- Connection Arrows -->
+              <path id="arrow-user-aws" d="M 220 122 L 258 122" class="svg-flow is-active"
+                marker-end="url(#arrowhead-aws)" />
+              <path id="arrow-user-onprem" d="M 220 202 L 236 202 L 236 306 L 630 306 L 630 283"
+                class="svg-flow is-hidden" marker-end="url(#arrowhead-aws)" />
+              <path id="arrow-hybrid-bridge" d="M 490 150 L 518 150" class="svg-flow svg-flow--bridge is-hidden"
+                marker-end="url(#arrowhead-bridge)" />
+
+              <defs>
+                <marker id="arrowhead-aws" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="var(--accent-strong)" />
+                </marker>
+                <marker id="arrowhead-bridge" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="var(--cloud-blue)" />
+                </marker>
+                <marker id="arrowhead-ok" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="var(--ok-color)" />
+                </marker>
+              </defs>
+            </svg>
+
+            <div class="diagram-caption-panel" id="deploy-detail-panel" aria-live="polite">
+              <h4 id="deploy-title">Cloud-Based Deployment</h4>
+              <p id="deploy-summary">All components of the application run entirely in the AWS Cloud. Applications are
+                either migrated directly from legacy environments or built natively in the cloud to maximize elasticity
+                and pay-as-you-go pricing.</p>
+              <dl class="mini-specs">
+                <div>
+                  <dt>Infrastructure</dt>
+                  <dd id="deploy-infra">100% AWS Managed Hardware</dd>
+                </div>
+                <div>
+                  <dt>Cost Model</dt>
+                  <dd id="deploy-cost">Variable OpEx (Pay-As-You-Go)</dd>
+                </div>
+                <div>
+                  <dt>Best For</dt>
+                  <dd id="deploy-use">Cloud-native apps, rapid scaling, global launches</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <figcaption class="figure-card__caption">
+            <strong>Figure 2: Interactive Deployment Models Explorer</strong> — Compare Cloud-Based, On-Premises
+            (Private Cloud), and Hybrid architectures.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Comparison of Cloud Deployment Models</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Where Resources Run</th>
+                <th scope="col">Key Advantage</th>
+                <th scope="col">Primary Limitation / Trade-off</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cloud-Based</th>
+                <td>100% in the public cloud</td>
+                <td>Maximum elasticity, pay-as-you-go, zero hardware management</td>
+                <td>Depends on internet connectivity &amp; cloud governance policies</td>
+              </tr>
+              <tr>
+                <th scope="row">On-Premises (Private Cloud)</th>
+                <td>Local data centers with virtualization tools</td>
+                <td>Direct hardware control &amp; dedicated local low latency</td>
+                <td>Heavy upfront CapEx; lacks public cloud elasticity &amp; scale</td>
+              </tr>
+              <tr>
+                <th scope="row">Hybrid</th>
+                <td>Connected cloud + on-premises resources</td>
+                <td>Meets strict regulatory mandates locally while using cloud analytics/web scale</td>
+                <td>Requires secure network integration &amp; dual-environment ops</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SIX STRATEGIC ADVANTAGES -->
+      <section id="six-advantages" class="module" data-module="3" aria-labelledby="advantages-heading">
+        <div class="module__header">
+          <span class="module__tag">Module 03</span>
+          <h2 id="advantages-heading">The Six Strategic Advantages of the Cloud</h2>
+          <button type="button" class="mark-complete-btn" data-mark-module="3" aria-pressed="false">Mark
+            Reviewed</button>
+        </div>
+
+        <p>
+          Why do startups, global financial institutions, and government agencies migrate workloads to AWS? It comes
+          down to <strong>six strategic advantages</strong> grouped into financial transformation and operational
+          agility.
+        </p>
+
+        <!-- Filterable Infographic matching Report Infographic -->
+        <div class="filter-bar" role="group" aria-label="Filter AWS advantages by category">
+          <button type="button" class="filter-chip is-selected" data-adv-filter="all" aria-pressed="true">All 6
+            Advantages</button>
+          <button type="button" class="filter-chip" data-adv-filter="financial" aria-pressed="false">Financial
+            Advantages (3)</button>
+          <button type="button" class="filter-chip" data-adv-filter="operational" aria-pressed="false">Operational
+            Advantages (3)</button>
+        </div>
+
+        <div class="advantages-grid" id="advantages-grid">
+          <article class="adv-card" data-category="financial">
+            <div class="adv-card__top">
+              <span class="adv-pill adv-pill--fin">Financial</span>
+              <svg class="adv-icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true">
+                <circle cx="16" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <path d="M16 19v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M27 24h13" stroke="var(--accent-strong)" stroke-width="2.2" stroke-dasharray="3 3" />
+                <path
+                  d="M40 28c0-3.5 3-6.2 6.5-6.2.6-2 2.4-3.4 4.5-3.4 2.7 0 4.8 2.1 4.8 4.8v.3c1.8.5 3 2 3 3.9 0 2.2-1.8 4-4 4H43.8c-2.1 0-3.8-1.5-3.8-3.4Z"
+                  fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3>1. Trade Capital Expense for Variable Expense</h3>
+            <p>Replace heavy upfront <strong>Capital Expenses (CapEx)</strong> in facilities and physical hardware with
+              <strong>Variable Expenses (OpEx)</strong>—paying only for the compute and storage you actually consume.
+            </p>
+          </article>
+
+          <article class="adv-card" data-category="financial">
+            <div class="adv-card__top">
+              <span class="adv-pill adv-pill--fin">Financial</span>
+              <svg class="adv-icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true">
+                <circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2" />
+                <circle cx="14" cy="34" r="5" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M20 16l10 6M20 32l10-6" stroke="var(--accent-strong)" stroke-width="2" />
+                <rect x="31" y="13" width="26" height="22" rx="8" fill="none" stroke="currentColor"
+                  stroke-width="2.2" />
+                <text x="44" y="28" text-anchor="middle" font-size="11" font-weight="700"
+                  fill="var(--accent-strong)">$</text>
+              </svg>
+            </div>
+            <h3>2. Benefit from Massive Economies of Scale</h3>
+            <p>Aggregated usage from hundreds of thousands of customers enables AWS to buy hardware and power at
+              enormous volume discounts—passing lower pay-as-you-go rates directly to you.</p>
+          </article>
+
+          <article class="adv-card" data-category="financial">
+            <div class="adv-card__top">
+              <span class="adv-pill adv-pill--fin">Financial</span>
+              <svg class="adv-icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true">
+                <rect x="8" y="14" width="16" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M11 11l10 28M21 11L11 39" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M28 24h10" stroke="currentColor" stroke-width="2" />
+                <circle cx="49" cy="20" r="6" fill="none" stroke="var(--accent-strong)" stroke-width="2.2" />
+                <path d="M46 29h6M47 33h4" stroke="var(--accent-strong)" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>3. Stop Spending Money Running Data Centers</h3>
+            <p>Racking servers, managing power grids, replacing failed drives, and cooling rooms does not differentiate
+              your product. Offload heavy lifting to AWS and focus engineers on customers.</p>
+          </article>
+
+          <article class="adv-card" data-category="operational">
+            <div class="adv-card__top">
+              <span class="adv-pill adv-pill--ops">Operational</span>
+              <svg class="adv-icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true">
+                <line x1="10" y1="18" x2="34" y2="18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="24" cy="18" r="3.5" fill="var(--accent-strong)" />
+                <line x1="10" y1="30" x2="34" y2="30" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="17" cy="30" r="3.5" fill="var(--accent-strong)" />
+                <rect x="40" y="12" width="16" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+                <line x1="44" y1="18" x2="52" y2="18" stroke="currentColor" stroke-width="2" />
+                <line x1="44" y1="24" x2="52" y2="24" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3>4. Stop Guessing Capacity</h3>
+            <p>Eliminate both costly idle over-provisioning and traffic-crash under-provisioning. Provision what you
+              need right now and scale up or down dynamically in minutes.</p>
+          </article>
+
+          <article class="adv-card" data-category="operational">
+            <div class="adv-card__top">
+              <span class="adv-pill adv-pill--ops">Operational</span>
+              <svg class="adv-icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true">
+                <rect x="8" y="16" width="22" height="16" rx="6" fill="none" stroke="var(--accent-strong)"
+                  stroke-width="2.2" />
+                <text x="19" y="27" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor">GO</text>
+                <circle cx="44" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+                <circle cx="51" cy="30" r="5" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M31 24h7" stroke="var(--accent-strong)" stroke-width="2" />
+              </svg>
+            </div>
+            <h3>5. Increase Speed and Agility</h3>
+            <p>Reduce resource procurement from weeks or months to minutes. Spin up test environments with a click,
+              lowering experimentation costs so teams innovate rapidly.</p>
+          </article>
+
+          <article class="adv-card" data-category="operational">
+            <div class="adv-card__top">
+              <span class="adv-pill adv-pill--ops">Operational</span>
+              <svg class="adv-icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true">
+                <circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2" />
+                <ellipse cx="24" cy="24" rx="6" ry="14" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <line x1="10" y1="24" x2="38" y2="24" stroke="currentColor" stroke-width="1.6" />
+                <rect x="44" y="12" width="12" height="22" rx="2.5" fill="none" stroke="var(--accent-strong)"
+                  stroke-width="2" />
+                <circle cx="50" cy="30" r="1.2" fill="var(--accent-strong)" />
+              </svg>
+            </div>
+            <h3>6. Go Global in Minutes</h3>
+            <p>Deploy applications into international AWS Regions around the world in just a few clicks—delivering low
+              latency to global users without years of local IT expansion.</p>
+          </article>
+        </div>
+
+        <!-- Interactive Capacity & CapEx vs OpEx Simulator Figure -->
+        <figure class="figure-card">
+          <figcaption class="figure-card__caption">
+            <strong>Figure 3: Stop Guessing Capacity — Traditional Fixed CapEx vs. AWS Elastic OpEx</strong> — Switch
+            demand profiles to see why fixed hardware wastes budget or crashes under spikes.
+          </figcaption>
+
+          <div class="diagram-controls" role="group" aria-label="Traffic demand scenarios">
+            <button type="button" class="seg-btn is-selected" data-demand="viral" aria-pressed="true">Viral Launch
+              Spike</button>
+            <button type="button" class="seg-btn" data-demand="seasonal" aria-pressed="false">Seasonal Retail
+              Peak</button>
+            <button type="button" class="seg-btn" data-demand="steady" aria-pressed="false">Gradual Growth</button>
+          </div>
+
+          <div class="capacity-sim">
+            <svg id="capacity-chart-svg" viewBox="0 0 720 260" role="img" aria-labelledby="cap-title cap-desc">
+              <title id="cap-title">Traditional Capacity Guessing vs Elastic Cloud Scaling Chart</title>
+              <desc id="cap-desc">Line chart comparing flat on-premises capacity against elastic AWS scaling and actual
+                user demand.</desc>
+
+              <!-- Gridlines -->
+              <g class="chart-grid">
+                <line x1="60" y1="40" x2="690" y2="40" />
+                <line x1="60" y1="90" x2="690" y2="90" />
+                <line x1="60" y1="140" x2="690" y2="140" />
+                <line x1="60" y1="190" x2="690" y2="190" />
+                <line x1="60" y1="220" x2="690" y2="220" stroke-width="2" />
+                <line x1="60" y1="25" x2="60" y2="220" stroke-width="2" />
+              </g>
+
+              <text x="14" y="125" transform="rotate(-90 14 125)" text-anchor="middle" class="chart-axis-label">Compute
+                Capacity</text>
+              <text x="375" y="246" text-anchor="middle" class="chart-axis-label">Time (Months / Traffic Cycles)</text>
+
+              <!-- On-Prem Fixed CapEx Line -->
+              <line id="capex-line" x1="60" y1="125" x2="690" y2="125" class="chart-capex-line" />
+              <text id="capex-label" x="68" y="116" text-anchor="start" class="chart-capex-label">Fixed CapEx</text>
+
+              <!-- Over-provisioning / Under-provisioning Highlight -->
+              <path id="chart-waste-area" d="" class="chart-waste-area" />
+              <path id="chart-crash-area" d="" class="chart-crash-area" />
+
+              <!-- Actual Demand Curve -->
+              <path id="chart-demand-path" d="" class="chart-demand-line" />
+
+              <!-- AWS Elastic Provisioned Curve -->
+              <path id="chart-aws-path" d="" class="chart-aws-line" />
+            </svg>
+
+            <div class="capacity-legend">
+              <span class="legend-item"><span class="swatch swatch--capex"></span> Fixed On-Prem CapEx</span>
+              <span class="legend-item"><span class="swatch swatch--demand"></span> Actual User Traffic</span>
+              <span class="legend-item"><span class="swatch swatch--aws"></span> AWS Elastic OpEx</span>
+              <span class="legend-item"><span class="swatch swatch--crash"></span> Under-Provisioned Crash Risk</span>
+            </div>
+            <p class="capacity-insight" id="capacity-insight" aria-live="polite">
+              <strong>Viral Launch Spike:</strong> Fixed on-premises servers pay for idle hardware early on, then
+              <strong>crash</strong> when viral traffic exceeds physical capacity. AWS scales out elastically in minutes
+              and scales back down when traffic subsides.
+            </p>
+          </div>
+        </figure>
+      </section>
+
+      <!-- SECTION 4: INSIDE THE AWS GLOBAL INFRASTRUCTURE -->
+      <section id="global-infrastructure" class="module" data-module="4" aria-labelledby="infra-heading">
+        <div class="module__header">
+          <span class="module__tag">Module 04</span>
+          <h2 id="infra-heading">Inside the AWS Global Infrastructure</h2>
+          <button type="button" class="mark-complete-btn" data-mark-module="4" aria-pressed="false">Mark
+            Reviewed</button>
+        </div>
+
+        <p>
+          To deliver reliable, low-latency cloud services worldwide, AWS operates a structured hierarchy of physical
+          infrastructure (spanning <strong>38 geographic Regions</strong>, <strong>120 Availability Zones</strong>, and
+          <strong>700+ Points of Presence</strong> globally, scaling continuously). Click any architectural layer in the
+          interactive diagram below to inspect its design rules and exam-critical details.
+        </p>
+
+        <!-- Interactive Global Infrastructure Hierarchy Diagram -->
+        <figure class="figure-card">
+          <figcaption class="figure-card__caption">
+            <strong>Figure 4: AWS Global Infrastructure Architecture</strong> — Select a layer (Region, Availability
+            Zone, Data Center, or Edge Location) to inspect physical isolation, distances, and services.
+          </figcaption>
+
+          <div class="infra-explorer">
+            <div class="infra-buttons" role="tablist" aria-label="AWS Global Infrastructure layers">
+              <button type="button" role="tab" class="infra-btn" id="infra-tab-region" aria-selected="true"
+                data-infra="region">1. AWS Regions</button>
+              <button type="button" role="tab" class="infra-btn" id="infra-tab-az" aria-selected="false"
+                data-infra="az">2. Availability Zones</button>
+              <button type="button" role="tab" class="infra-btn" id="infra-tab-dc" aria-selected="false"
+                data-infra="dc">3. Data Centers</button>
+              <button type="button" role="tab" class="infra-btn" id="infra-tab-edge" aria-selected="false"
+                data-infra="edge">4. Edge Locations</button>
+            </div>
+
+            <div class="infra-layout">
+              <svg id="infra-svg" viewBox="0 0 640 360" role="img" aria-labelledby="infra-svg-title infra-svg-desc">
+                <title id="infra-svg-title">AWS Global Infrastructure Hierarchy Diagram</title>
+                <desc id="infra-svg-desc">Nested architecture showing isolated AWS Regions, Availability Zones connected
+                  by fiber optics, discrete Data Centers, and Edge Locations using CloudFront and Route 53.</desc>
+
+                <!-- Primary Region Boundary -->
+                <g class="infra-layer is-selected" data-infra-group="region">
+                  <rect x="14" y="18" width="372" height="258" rx="16" class="infra-region-box" />
+                  <text x="30" y="44" class="svg-label-title">AWS Region: Dublin (eu-west-1)</text>
+                  <text x="30" y="62" class="svg-label-sub">Strictly isolated • No automatic cross-Region
+                    replication</text>
+                </g>
+
+                <!-- Secondary Isolated Region -->
+                <g class="infra-layer" data-infra-group="region">
+                  <rect x="442" y="18" width="184" height="122" rx="14"
+                    class="infra-region-box infra-region-box--secondary" />
+                  <text x="534" y="46" text-anchor="middle" class="svg-label-title">Singapore (ap-southeast-1)</text>
+                  <text x="534" y="66" text-anchor="middle" class="svg-label-sub">Isolated Region</text>
+                  <text x="534" y="92" text-anchor="middle" class="svg-node-sub">Paris, Tokyo, São Paulo,</text>
+                  <text x="534" y="108" text-anchor="middle" class="svg-node-sub">Ohio, GovCloud, China</text>
+                </g>
+
+                <!-- Cross-Region Isolation Barrier -->
+                <line x1="414" y1="22" x2="414" y2="122" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" />
+                <rect x="389" y="128" width="50" height="16" rx="4" fill="var(--bg-surface)" stroke="#dc2626"
+                  stroke-width="1" />
+                <text x="414" y="139" text-anchor="middle" font-size="8.5" font-weight="800"
+                  fill="#dc2626">ISOLATED</text>
+
+                <!-- Availability Zones inside Region (Min 3) -->
+                <g class="infra-layer" data-infra-group="az">
+                  <rect x="26" y="78" width="106" height="178" rx="10" class="infra-az-box" />
+                  <text x="79" y="98" text-anchor="middle" class="svg-node-text">AZ 1a</text>
+                  <text x="79" y="112" text-anchor="middle" class="svg-node-sub">Redundant Power</text>
+
+                  <rect x="147" y="78" width="106" height="178" rx="10" class="infra-az-box" />
+                  <text x="200" y="98" text-anchor="middle" class="svg-node-text">AZ 1b</text>
+                  <text x="200" y="112" text-anchor="middle" class="svg-node-sub">Several km apart</text>
+
+                  <rect x="268" y="78" width="106" height="178" rx="10" class="infra-az-box" />
+                  <text x="321" y="98" text-anchor="middle" class="svg-node-text">AZ 1c</text>
+                  <text x="321" y="112" text-anchor="middle" class="svg-node-sub">All &lt; 100 km</text>
+
+                  <!-- High-speed Fiber Links -->
+                  <line x1="132" y1="168" x2="147" y2="168" class="fiber-link" />
+                  <line x1="253" y1="168" x2="268" y2="168" class="fiber-link" />
+                  <text x="200" y="246" text-anchor="middle" class="fiber-label">High-bandwidth fiber (low-latency
+                    synchronous replication)</text>
+                </g>
+
+                <!-- Data Centers inside AZs -->
+                <g class="infra-layer" data-infra-group="dc">
+                  <rect x="34" y="124" width="90" height="44" rx="6" class="infra-dc-box" />
+                  <text x="79" y="144" text-anchor="middle" class="svg-node-sub">Data Center A</text>
+                  <text x="79" y="158" text-anchor="middle" class="svg-node-sub">ODM Hardware</text>
+
+                  <rect x="34" y="178" width="90" height="44" rx="6" class="infra-dc-box" />
+                  <text x="79" y="198" text-anchor="middle" class="svg-node-sub">Data Center B</text>
+                  <text x="79" y="212" text-anchor="middle" class="svg-node-sub">Cooling &amp; Power</text>
+
+                  <rect x="155" y="146" width="90" height="54" rx="6" class="infra-dc-box" />
+                  <text x="200" y="170" text-anchor="middle" class="svg-node-sub">1+ Discrete</text>
+                  <text x="200" y="185" text-anchor="middle" class="svg-node-sub">Data Centers</text>
+
+                  <rect x="276" y="146" width="90" height="54" rx="6" class="infra-dc-box" />
+                  <text x="321" y="170" text-anchor="middle" class="svg-node-sub">Hidden Physical</text>
+                  <text x="321" y="185" text-anchor="middle" class="svg-node-sub">Locations</text>
+                </g>
+
+                <!-- Edge Locations & Regional Edge Caches -->
+                <g class="infra-layer" data-infra-group="edge">
+                  <rect x="14" y="290" width="612" height="56" rx="12" class="infra-edge-box" />
+                  <text x="32" y="314" class="svg-node-text">Global Points of Presence (Edge Locations &amp; Regional
+                    Edge Caches)</text>
+                  <text x="32" y="332" class="svg-node-sub">Amazon CloudFront (CDN) &amp; Amazon Route 53 (DNS) route
+                    users to the nearest metro Edge Location</text>
+                  <path d="M 320 290 L 320 276" stroke="var(--accent-strong)" stroke-width="2" stroke-dasharray="3 2" />
+                </g>
+              </svg>
+
+              <div class="infra-detail" id="infra-detail-box" aria-live="polite">
+                <span class="badge badge--accent" id="infra-badge">Layer 1 of 4</span>
+                <h3 id="infra-title">AWS Regions</h3>
+                <p id="infra-desc">An AWS Region is a physical geographic location in the world containing groups of
+                  isolated data centers (such as Paris, Tokyo, São Paulo, Dublin <code>eu-west-1</code>, Singapore
+                  <code>ap-southeast-1</code>, and Ohio).
+                </p>
+                <ul id="infra-bullets" class="detail-list">
+                  <li><strong>Strict Isolation:</strong> AWS does not automatically replicate data across Regions. Data
+                    in Dublin stays in Dublin unless you configure replication.</li>
+                  <li><strong>4 Selection Criteria:</strong> Compliance &amp; data governance (e.g., EU GDPR), user
+                    proximity (latency), service availability, and pricing variations.</li>
+                  <li><strong>Specialized Regions:</strong> <strong>AWS GovCloud</strong> (US government compliance) and
+                    <strong>China Regions</strong> (Beijing &amp; Ningxia, requiring dedicated local accounts).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <!-- Interactive 4 Region Selection Criteria -->
+        <h3>How to Choose an AWS Region: 4 Decision Criteria</h3>
+        <div class="criteria-grid">
+          <details class="criteria-item" open>
+            <summary>1. Compliance &amp; Data Governance</summary>
+            <div class="criteria-item__body">
+              <p>Local laws such as the EU General Data Protection Regulation (GDPR) may mandate that customer data
+                reside strictly within specific national or regional borders.</p>
+            </div>
+          </details>
+          <details class="criteria-item">
+            <summary>2. Proximity to Customers (Latency)</summary>
+            <div class="criteria-item__body">
+              <p>Deploying workloads in a Region geographically close to end users minimizes network round-trip times
+                and improves responsiveness.</p>
+            </div>
+          </details>
+          <details class="criteria-item">
+            <summary>3. Available AWS Services</summary>
+            <div class="criteria-item__body">
+              <p>Newer AWS services and specialized features roll out progressively across Regions—verify that every
+                required service is supported in your target Region.</p>
+            </div>
+          </details>
+          <details class="criteria-item">
+            <summary>4. Pricing Variations</summary>
+            <div class="criteria-item__body">
+              <p>Because local power, real estate, and tax costs differ globally, AWS service pricing varies slightly
+                from one Region to another.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 5: HIGH AVAILABILITY & FAULT TOLERANCE -->
+      <section id="resilience" class="module" data-module="5" aria-labelledby="resilience-heading">
+        <div class="module__header">
+          <span class="module__tag">Module 05</span>
+          <h2 id="resilience-heading">Designing for High Availability &amp; Fault Tolerance</h2>
+          <button type="button" class="mark-complete-btn" data-mark-module="5" aria-pressed="false">Mark
+            Reviewed</button>
+        </div>
+
+        <p>
+          Picture a local coffee shop: if a new barista spills milk on the cash register and short-circuits the shop's
+          single power grid, the entire business halts. But if the business operates a chain of shops across the city,
+          customers simply walk a few blocks to another location while the first shop repairs its power.
+        </p>
+
+        <div class="compare-pair">
+          <div class="compare-box">
+            <h3>High Availability (HA)</h3>
+            <p>Ensures your application remains accessible with <strong>minimal downtime</strong>. If one component
+              fails, another component takes over automatically so the service keeps running.</p>
+          </div>
+          <div class="compare-box compare-box--strong">
+            <h3>Fault Tolerance</h3>
+            <p>Builds resilience into every operational layer so your application continues operating <strong>without
+                interruption</strong>—even if multiple underlying components fail simultaneously.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Failure Simulator -->
+        <figure class="figure-card">
+          <figcaption class="figure-card__caption">
+            <strong>Figure 5: Interactive Resilience &amp; Failover Simulator</strong> — Choose an architecture
+            (Single-AZ, Multi-AZ in <code>eu-west-1</code>, or Multi-Region with <code>ap-southeast-1</code>) and
+            trigger a failure event.
+          </figcaption>
+
+          <div class="sim-toolbar">
+            <div class="sim-group">
+              <span class="sim-group__label">Architecture:</span>
+              <div class="diagram-controls" role="group" aria-label="Resilience architecture">
+                <button type="button" class="seg-btn" data-arch="single">Single-AZ</button>
+                <button type="button" class="seg-btn is-selected" data-arch="multiaz" aria-pressed="true">Multi-AZ
+                  (Ireland)</button>
+                <button type="button" class="seg-btn" data-arch="multiregion">Multi-Region (IE + SG)</button>
+              </div>
+            </div>
+            <div class="sim-group">
+              <span class="sim-group__label">Failure Test:</span>
+              <div class="diagram-controls" role="group" aria-label="Simulate outage">
+                <button type="button" class="seg-btn is-selected" data-fault="healthy"
+                  aria-pressed="true">Healthy</button>
+                <button type="button" class="seg-btn" data-fault="az-outage">AZ Power Outage</button>
+                <button type="button" class="seg-btn" data-fault="region-outage">Full Region Outage</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-stage">
+            <svg id="resilience-svg" viewBox="0 0 720 265" role="img" aria-labelledby="res-svg-title res-svg-desc">
+              <title id="res-svg-title">Multi-AZ and Multi-Region Failover Diagram</title>
+              <desc id="res-svg-desc">Visualizes traffic routing from global shoppers to Ireland Multi-AZ servers and
+                Singapore backup Region during simulated outages.</desc>
+
+              <!-- Shoppers / Router -->
+              <rect x="20" y="92" width="128" height="82" rx="12" class="svg-node" />
+              <text x="84" y="124" text-anchor="middle" class="svg-node-text">E-Commerce</text>
+              <text x="84" y="141" text-anchor="middle" class="svg-node-text">Customers</text>
+              <text x="84" y="159" text-anchor="middle" class="svg-node-sub">Global Requests</text>
+
+              <!-- Region 1: Ireland -->
+              <g id="sim-region-ie">
+                <rect x="184" y="20" width="320" height="225" rx="14" class="infra-region-box" />
+                <text x="200" y="44" class="svg-label-title">Primary Region: Ireland (eu-west-1)</text>
+
+                <g id="sim-ie-az1">
+                  <rect x="202" y="62" width="90" height="162" rx="10" class="sim-az-node" />
+                  <text x="247" y="88" text-anchor="middle" class="svg-node-text">AZ 1a</text>
+                  <rect x="214" y="104" width="66" height="44" rx="6" class="sim-server" />
+                  <text x="247" y="130" text-anchor="middle" class="svg-node-sub">App Node</text>
+                  <text id="sim-az1-status" x="247" y="198" text-anchor="middle" class="sim-status-text">ONLINE</text>
+                </g>
+
+                <g id="sim-ie-az2">
+                  <rect x="302" y="62" width="90" height="162" rx="10" class="sim-az-node" />
+                  <text x="347" y="88" text-anchor="middle" class="svg-node-text">AZ 1b</text>
+                  <rect x="314" y="104" width="66" height="44" rx="6" class="sim-server" />
+                  <text x="347" y="130" text-anchor="middle" class="svg-node-sub">App Node</text>
+                  <text id="sim-az2-status" x="347" y="198" text-anchor="middle" class="sim-status-text">ONLINE</text>
+                </g>
+
+                <g id="sim-ie-az3">
+                  <rect x="402" y="62" width="88" height="162" rx="10" class="sim-az-node" />
+                  <text x="446" y="88" text-anchor="middle" class="svg-node-text">AZ 1c</text>
+                  <rect x="413" y="104" width="66" height="44" rx="6" class="sim-server" />
+                  <text x="446" y="130" text-anchor="middle" class="svg-node-sub">App Node</text>
+                  <text id="sim-az3-status" x="446" y="198" text-anchor="middle" class="sim-status-text">ONLINE</text>
+                </g>
+              </g>
+
+              <!-- Region 2: Singapore -->
+              <g id="sim-region-sg">
+                <rect x="530" y="20" width="170" height="225" rx="14"
+                  class="infra-region-box infra-region-box--secondary" />
+                <text x="615" y="44" text-anchor="middle" class="svg-label-title">Singapore</text>
+                <text x="615" y="60" text-anchor="middle" class="svg-label-sub">(ap-southeast-1)</text>
+                <rect x="550" y="82" width="130" height="122" rx="10" class="sim-az-node" />
+                <text x="615" y="114" text-anchor="middle" class="svg-node-text">Multi-AZ Standby</text>
+                <text x="615" y="134" text-anchor="middle" class="svg-node-sub">Low Latency Asia +</text>
+                <text x="615" y="150" text-anchor="middle" class="svg-node-sub">Cross-Region Failover</text>
+                <text id="sim-sg-status" x="615" y="186" text-anchor="middle" class="sim-status-text">STANDBY</text>
+              </g>
+
+              <!-- Traffic Lines -->
+              <path id="sim-flow-ie" d="M 148 133 L 182 133" class="sim-flow sim-flow--active"
+                marker-end="url(#arrowhead-ok)" />
+              <path id="sim-flow-sg" d="M 84 174 L 84 256 L 615 256 L 615 247" class="sim-flow sim-flow--idle"
+                marker-end="url(#arrowhead-aws)" />
+            </svg>
+
+            <div class="sim-result" id="sim-result-box" aria-live="polite">
+              <span class="status-pill status-pill--ok" id="sim-outcome-badge">HIGHLY AVAILABLE</span>
+              <p id="sim-outcome-text">Traffic is distributed across 3 Availability Zones in <code>eu-west-1</code>
+                (Ireland). Try triggering an <strong>AZ Power Outage</strong> or <strong>Full Region Outage</strong>
+                above to test resilience.</p>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <!-- SECTION 6: SHARED RESPONSIBILITY MODEL -->
+      <section id="shared-responsibility" class="module" data-module="6" aria-labelledby="security-heading">
+        <div class="module__header">
+          <span class="module__tag">Module 06</span>
+          <h2 id="security-heading">The AWS Shared Responsibility Model</h2>
+          <button type="button" class="mark-complete-btn" data-mark-module="6" aria-pressed="false">Mark
+            Reviewed</button>
+        </div>
+
+        <p>
+          Think of cloud security like buying a newly built home: the <strong>Builder (AWS)</strong> constructs four
+          strong walls, a solid roof, and a front door lock. You, the <strong>Homeowner (Customer)</strong>, must shut
+          and lock the door, arm the security alarm, and decide who gets a copy of the key.
+        </p>
+
+        <div class="compare-pair">
+          <div class="compare-box compare-box--aws">
+            <h3>AWS: Security <em>OF</em> the Cloud</h3>
+            <p>Protects the physical infrastructure, hardware, facilities, network, and hypervisor virtualization layer.
+            </p>
+          </div>
+          <div class="compare-box compare-box--cust">
+            <h3>Customer: Security <em>IN</em> the Cloud</h3>
+            <p>Manages guest OS patching, application code, Security Group firewalls, IAM access policies, and data
+              encryption (note: exact boundaries shift by service type, such as EC2 vs. managed services like S3).</p>
+          </div>
+        </div>
+
+        <!-- Interactive Shared Responsibility Stack -->
+        <figure class="figure-card">
+          <figcaption class="figure-card__caption">
+            <strong>Figure 6: Interactive Shared Responsibility Matrix</strong> — Click any layer to inspect security
+            ownership, or test yourself with the quick ownership drill below.
+          </figcaption>
+
+          <div class="shared-stack-layout">
+            <div class="shared-stack" role="list" aria-label="Cloud security responsibility layers">
+              <div class="stack-group-label stack-group-label--cust">Customer Responsibility — Security IN the Cloud
+              </div>
+              <button type="button" class="stack-layer stack-layer--cust is-selected" data-sec-layer="data">
+                <span class="stack-layer__owner">Customer</span>
+                <span class="stack-layer__name">Data Management, Encryption &amp; Compliance</span>
+              </button>
+              <button type="button" class="stack-layer stack-layer--cust" data-sec-layer="app">
+                <span class="stack-layer__owner">Customer</span>
+                <span class="stack-layer__name">Applications, APIs &amp; Security Group Firewalls</span>
+              </button>
+              <button type="button" class="stack-layer stack-layer--cust" data-sec-layer="os">
+                <span class="stack-layer__owner">Customer</span>
+                <span class="stack-layer__name">Guest Operating System &amp; Patching</span>
+              </button>
+
+              <div class="stack-divider" role="separator"><span>Shared Security Boundary</span></div>
+
+              <div class="stack-group-label stack-group-label--aws">AWS Responsibility — Security OF the Cloud</div>
+              <button type="button" class="stack-layer stack-layer--aws" data-sec-layer="hypervisor">
+                <span class="stack-layer__owner">AWS</span>
+                <span class="stack-layer__name">Network &amp; Hypervisor Virtualization Isolation</span>
+              </button>
+              <button type="button" class="stack-layer stack-layer--aws" data-sec-layer="physical">
+                <span class="stack-layer__owner">AWS</span>
+                <span class="stack-layer__name">Physical Layer (Facilities, Guards, Hardware)</span>
+              </button>
+            </div>
+
+            <div class="stack-inspector" id="sec-inspector" aria-live="polite">
+              <span class="badge badge--cust" id="sec-owner-badge">Customer Owns (Security IN the Cloud)</span>
+              <h3 id="sec-layer-title">Data Management, Encryption &amp; Compliance</h3>
+              <p id="sec-layer-desc">Customers retain complete ownership over access control policies, enforcing
+                server-side or client-side encryption, and ensuring customer data satisfies regulatory compliance. AWS
+                never holds backdoor access to your encryption keys.</p>
+              <p class="sec-analogy" id="sec-layer-analogy"><strong>Home Analogy:</strong> Deciding who gets a copy of
+                the house key and locking valuables in a personal safe.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Mini Ownership Drill -->
+          <div class="ownership-drill">
+            <div class="ownership-drill__header">
+              <h4>Quick Drill: Who Is Responsible?</h4>
+              <span id="drill-score" class="drill-score">0 / 5 answered</span>
+            </div>
+            <div class="drill-items" id="drill-items">
+              <div class="drill-row" data-correct="customer">
+                <p>1. Installing security patches on a Linux/Windows guest OS running on EC2</p>
+                <div class="drill-btns">
+                  <button type="button" class="drill-choice" data-pick="aws">AWS</button>
+                  <button type="button" class="drill-choice" data-pick="customer">Customer</button>
+                </div>
+                <span class="drill-feedback" aria-live="polite"></span>
+              </div>
+              <div class="drill-row" data-correct="aws">
+                <p>2. Biometric access controls, perimeter guards, and hardware destruction at data centers</p>
+                <div class="drill-btns">
+                  <button type="button" class="drill-choice" data-pick="aws">AWS</button>
+                  <button type="button" class="drill-choice" data-pick="customer">Customer</button>
+                </div>
+                <span class="drill-feedback" aria-live="polite"></span>
+              </div>
+              <div class="drill-row" data-correct="customer">
+                <p>3. Configuring network firewall rules (Security Groups) and securing application APIs</p>
+                <div class="drill-btns">
+                  <button type="button" class="drill-choice" data-pick="aws">AWS</button>
+                  <button type="button" class="drill-choice" data-pick="customer">Customer</button>
+                </div>
+                <span class="drill-feedback" aria-live="polite"></span>
+              </div>
+              <div class="drill-row" data-correct="aws">
+                <p>4. Maintaining hypervisor virtualization software that isolates tenant workloads</p>
+                <div class="drill-btns">
+                  <button type="button" class="drill-choice" data-pick="aws">AWS</button>
+                  <button type="button" class="drill-choice" data-pick="customer">Customer</button>
+                </div>
+                <span class="drill-feedback" aria-live="polite"></span>
+              </div>
+              <div class="drill-row" data-correct="customer">
+                <p>5. Enforcing server-side or client-side encryption for stored customer data</p>
+                <div class="drill-btns">
+                  <button type="button" class="drill-choice" data-pick="aws">AWS</button>
+                  <button type="button" class="drill-choice" data-pick="customer">Customer</button>
+                </div>
+                <span class="drill-feedback" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <!-- SECTION 7: SUMMARY -->
+      <section id="summary" class="module" data-module="7" aria-labelledby="summary-heading">
+        <div class="module__header">
+          <span class="module__tag">Module 07</span>
+          <h2 id="summary-heading">Summary &amp; Exam Cheat Sheet</h2>
+          <button type="button" class="mark-complete-btn" data-mark-module="7" aria-pressed="false">Mark
+            Reviewed</button>
+        </div>
+
+        <p>Before taking the AWS Cloud Practitioner practice exam below, review these five core takeaways from the
+          report:</p>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Cloud Computing Model</h3>
+            <p>Replaces rigid CapEx with flexible OpEx—offering on-demand delivery of IT resources over the internet
+              with pay-as-you-go pricing across Cloud-Based, On-Premises, and Hybrid models.</p>
+          </article>
+          <article class="summary-card">
+            <h3>Six Primary Benefits</h3>
+            <p>Trades fixed expense for variable expense, leverages economies of scale, stops guessing capacity, boosts
+              speed &amp; agility, stops data center maintenance, and enables global reach in minutes.</p>
+          </article>
+          <article class="summary-card">
+            <h3>AWS Global Infrastructure</h3>
+            <p>Isolated Regions each contain ≥3 fiber-connected Availability Zones (several km apart, &lt;100 km total),
+              discrete Data Centers, and global Edge Locations (CloudFront, Route 53, Regional Edge Caches).</p>
+          </article>
+          <article class="summary-card">
+            <h3>High Availability &amp; Fault Tolerance</h3>
+            <p>Distributing workloads across multiple Availability Zones and Regions ensures continuous uptime and
+              automated failover despite hardware or facility disruptions.</p>
+          </article>
+          <article class="summary-card summary-card--wide">
+            <h3>Shared Responsibility Model</h3>
+            <p>AWS secures physical facilities, hardware, physical networking, and the hypervisor (<strong>security OF
+                the cloud</strong>), while customers manage guest OS patching, application code, Security Groups, IAM
+              access policies, and data encryption (<strong>security IN the cloud</strong>).</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 8: AWS CLOUD PRACTITIONER (CLF-C02) STYLE QUIZ -->
+      <section id="exam-quiz" class="module exam-section" aria-labelledby="exam-heading">
+        <div class="module__header">
+          <span class="module__tag module__tag--exam">Certification Prep</span>
+          <h2 id="exam-heading">AWS Cloud Practitioner (CLF-C02) Practice Exam</h2>
+        </div>
+
+        <p>
+          Test your mastery with <strong>12 scenario-based questions</strong> modeled after the AWS Certified Cloud
+          Practitioner (<strong>CLF-C02</strong>) exam—featuring single-choice and multi-select (<em>"Select TWO"</em>)
+          items, a scaled score report (100–1000, passing score 700), and detailed explanations. <em>(The full official
+            CLF-C02 exam has 65 questions—50 scored, 15 unscored—in 90 minutes across 4 domains: Cloud Concepts 24%,
+            Security &amp; Compliance 30%, Cloud Technology &amp; Services 34%, and Billing, Pricing, &amp; Support
+            12%.)</em>
+        </p>
+
+        <div class="exam-controls-bar">
+          <div class="exam-mode-switch" role="group" aria-label="Quiz mode">
+            <button type="button" class="seg-btn is-selected" id="mode-study" data-exam-mode="study"
+              aria-pressed="true">Study Mode (Instant Check)</button>
+            <button type="button" class="seg-btn" id="mode-exam" data-exam-mode="exam" aria-pressed="false">Exam
+              Simulation (Timed + Score Report)</button>
+          </div>
+          <div class="exam-meta-right">
+            <span class="exam-timer" id="exam-timer" hidden>Time: 15:00</span>
+            <button type="button" class="btn btn--small" id="reset-exam-btn">Restart Exam</button>
+          </div>
+        </div>
+
+        <div class="exam-status-strip">
+          <div class="exam-progress-text">
+            <span id="exam-answered-count">0 of 12 answered</span>
+            <span id="exam-flagged-count">0 flagged</span>
+          </div>
+          <progress id="exam-progress-bar" value="0" max="12" aria-label="Exam completion progress">0 of 12</progress>
+        </div>
+
+        <div class="exam-navigator" id="exam-navigator" aria-label="Question navigator"></div>
+
+        <form id="aws-quiz-form" aria-labelledby="exam-heading" novalidate>
+          <div id="quiz-questions-container"></div>
+
+          <div class="exam-submit-bar">
+            <button type="submit" class="btn btn--primary btn--lg" id="submit-exam-btn">Grade Practice Exam &amp; View
+              Score Report</button>
+          </div>
+        </form>
+
+        <section id="exam-results-panel" class="exam-results" hidden aria-live="polite" aria-labelledby="results-title">
+          <div class="results-header">
+            <div>
+              <span class="results-badge" id="results-pass-badge">PASS</span>
+              <h3 id="results-title">CLF-C02 Practice Score Report</h3>
+              <p id="results-subtitle"></p>
+            </div>
+            <div class="results-score-dial">
+              <span class="results-scaled-score" id="results-scaled-score">850</span>
+              <span class="results-scaled-label">Scaled Score / 1000 (Pass: 700)</span>
+            </div>
+          </div>
+
+          <div class="domain-breakdown" id="domain-breakdown"></div>
+          <div class="results-actions">
+            <button type="button" class="btn btn--secondary" id="review-incorrect-btn">Filter: Show Incorrect
+              Only</button>
+            <button type="button" class="btn btn--primary" id="retake-exam-btn">Retake Full Exam</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p><strong>Mastering AWS Foundations</strong> — Interactive HTML &amp; CSS Learning Experience built from your
+        shared NotebookLM report.</p>
+      <p class="site-footer__sub">Covers Cloud Concepts, Global Infrastructure, High Availability &amp; Fault Tolerance,
+        and the AWS Shared Responsibility Model.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
